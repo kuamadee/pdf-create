@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Client-only PDF creator</p>
+      <h1>Combine images into a PDF without uploading them to a server</h1>
+      <p class="hero-copy">
+        Pick your images, choose a compression level, set the filename, and export a PDF directly in your browser.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel panel-upload">
+        <div class="panel-heading">
+          <h2>Add images</h2>
+          <p>Works on desktop and mobile. Your images stay in the browser.</p>
+        </div>
+
+        <label class="upload-dropzone" for="image-input">
+          <input id="image-input" type="file" accept="image/*" multiple>
+          <span class="upload-title">Choose images</span>
+          <span class="upload-hint">JPEG, PNG, WEBP, HEIC if your browser can read it</span>
+        </label>
+
+        <div class="stats" id="stats">
+          <div>
+            <span class="stats-label">Images</span>
+            <strong id="image-count">0</strong>
+          </div>
+          <div>
+            <span class="stats-label">Original size</span>
+            <strong id="original-total">0 MB</strong>
+          </div>
+          <div>
+            <span class="stats-label">Processed size</span>
+            <strong id="processed-total">0 MB</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel-settings">
+        <div class="panel-heading">
+          <h2>Export settings</h2>
+          <p>Adjust quality before generating the PDF.</p>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>PDF filename</span>
+            <input id="filename-input" type="text" value="my-images" maxlength="80">
+          </label>
+
+          <label class="field">
+            <span>Paper size</span>
+            <select id="page-size-select">
+              <option value="a4">A4</option>
+              <option value="letter">Letter</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Orientation</span>
+            <select id="orientation-select">
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Compression</span>
+            <select id="compression-select">
+              <option value="high">High compression</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="best">Best quality</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="toggle">
+          <input id="autoclear-input" type="checkbox" checked>
+          <span>Auto clear images after download</span>
+        </label>
+
+        <button class="primary-button" id="generate-button" type="button">
+          Generate PDF
+        </button>
+
+        <p class="status-message" id="status-message">Add a few images to get started.</p>
+      </div>
+    </section>
+
+    <section class="panel panel-library">
+      <div class="panel-heading">
+        <h2>Image order</h2>
+        <p>Use the move buttons to reorder pages before export.</p>
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        No images yet. Add images to preview them here.
+      </div>
+
+      <div class="image-list" id="image-list"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
